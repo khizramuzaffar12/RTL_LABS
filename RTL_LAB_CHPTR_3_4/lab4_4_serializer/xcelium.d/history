@@ -1,0 +1,5 @@
+//
+// File created by:  xrun
+// Do not modify this file
+
+s1::(09Jul2026:05:34:59):( xrun -sv serial.v tb_serial.v serial.v tb_serial.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.09Jul2026_05_34_59)

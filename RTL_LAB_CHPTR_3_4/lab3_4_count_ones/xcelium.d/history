@@ -1,0 +1,12 @@
+//
+// File created by:  xrun
+// Do not modify this file
+
+s1::(07Jul2026:05:29:48):( xrun -sv count_ones.v tb_count_ones.v count_ones.v tb_count_ones.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.07Jul2026_05_29_48)
+s2::(07Jul2026:05:34:38):( xrun -sv count_ones.v tb_count_ones.v count_ones.v tb_count_ones.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.07Jul2026_05_34_38)
+s3::(08Jul2026:18:22:47):( xrun -sv count_ones.v tb_count_ones.v count_ones.v tb_count_ones.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.08Jul2026_18_22_47)
+s4::(08Jul2026:18:25:25):( xrun -sv count_ones.v tb_count_ones.v count_ones.v tb_count_ones.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.08Jul2026_18_25_25)
+s5::(08Jul2026:18:25:46):( xrun -sv count_ones.v tb_count_ones.v count_ones.v tb_count_ones.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.08Jul2026_18_25_46)
+s6::(08Jul2026:18:26:35):( xrun -sv count_ones.v tb_count_ones.v count_ones.v tb_count_ones.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.08Jul2026_18_26_35)
+s7::(08Jul2026:18:27:54):( xrun -sv count_ones.v tb_count_ones.v count_ones.v tb_count_ones.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.08Jul2026_18_27_54)
+s8::(08Jul2026:18:29:42):( xrun -sv count_ones.v tb_count_ones.v count_ones.v tb_count_ones.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.08Jul2026_18_29_42)

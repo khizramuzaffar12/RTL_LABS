@@ -1,0 +1,15 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-sv
+alu.v
+barrel_shifter.v
+tb_alu.v
+alu.v
+barrel_shifter.v
+tb_alu.v
+-access
++rwc
+-l
+simulation.log

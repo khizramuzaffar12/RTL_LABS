@@ -1,0 +1,65 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Jul 09, 2026 at 05:29:01 UTC
+xrun
+	-sv
+	counter.v
+	tb_counter.v
+	counter.v
+	tb_counter.v
+	-access +rwc
+	-l simulation.log
+file: counter.v
+	module worklib.counter:v
+		errors: 0, warnings: 0
+file: tb_counter.v
+	module worklib.tb_counter:v
+		errors: 0, warnings: 0
+file: counter.v
+module counter (reset, clock, up_down, count);
+             |
+xmvlog: *W,RECOME (counter.v,7|13): recompiling design unit worklib.counter:v.
+	First compiled from line 7 of counter.v.
+	module worklib.counter:v
+		errors: 0, warnings: 1
+file: tb_counter.v
+module tb_counter;
+                |
+xmvlog: *W,RECOME (tb_counter.v,2|16): recompiling design unit worklib.tb_counter:v.
+	First compiled from line 2 of tb_counter.v.
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		worklib.tb_counter:v (module)
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.counter:v <0x27c9d0fa>
+			streams:   2, words:   629
+		worklib.tb_counter:v <0x39d4be85>
+			streams:   6, words: 13322
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:               5       5
+		Scalar wires:            3       -
+		Vectored wires:          1       -
+		Always blocks:           2       2
+		Initial blocks:          2       2
+		Pseudo assignments:      3       -
+		Process Clocks:          1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_counter:v
+Loading snapshot worklib.tb_counter:v .................... Done
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> run
+PASS : counter reset to 0 on posedge reset, count=0
+PASS : count=1
+PASS : count=2
+PASS : counting down, count=1
+PASS : counting down, count=0
+TEST PASSED: counter works correctly
+Simulation complete via $finish(1) at time 46 NS + 0
+./tb_counter.v:67         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Jul 09, 2026 at 05:29:02 UTC  (total: 00:00:01)

@@ -1,0 +1,9 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-access
++rwc
+parity_gen.v
+tb_parity_gen.v
++gui

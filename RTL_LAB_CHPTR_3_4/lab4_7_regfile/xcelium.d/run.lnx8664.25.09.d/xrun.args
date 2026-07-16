@@ -1,0 +1,15 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-sv
+dff_bit.v
+regfile.v
+tb_regfile.v
+dff_bit.v
+regfile.v
+tb_regfile.v
+-access
++rwc
+-l
+simulation.log

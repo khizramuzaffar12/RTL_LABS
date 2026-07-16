@@ -1,0 +1,62 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Jul 09, 2026 at 05:34:15 UTC
+xrun
+	-sv
+	majority_counter.v
+	tb_majority_counter.v
+	majority_counter.v
+	tb_majority_counter.v
+	-access +rwc
+	-l simulation.log
+Recompiling... reason: file './majority_counter.v' is newer than expected.
+	expected: Wed Jul  8 18:44:01 2026
+	actual:   Thu Jul  9 05:34:09 2026
+file: majority_counter.v
+	module worklib.majority_counter:v
+		errors: 0, warnings: 0
+file: majority_counter.v
+module majority_counter (in, clk, out);
+                      |
+xmvlog: *W,RECOME (majority_counter.v,36|22): recompiling design unit worklib.majority_counter:v.
+	First compiled from line 36 of majority_counter.v.
+	module worklib.majority_counter:v
+		errors: 0, warnings: 1
+file: tb_majority_counter.v
+module tb_majority_counter;
+                         |
+xmvlog: *W,RECOME (tb_majority_counter.v,6|25): recompiling design unit worklib.tb_majority_counter:v.
+	First compiled from line 6 of tb_majority_counter.v.
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		worklib.tb_majority_counter:v (module)
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.majority_counter:v <0x6e9d8d01>
+			streams:   7, words:  1785
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:              10      10
+		Scalar wires:            3       -
+		Always blocks:           2       2
+		Initial blocks:          5       5
+		Pseudo assignments:      2       -
+		Process Clocks:          1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_majority_counter:v
+Loading snapshot worklib.tb_majority_counter:v .................... Done
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> run
+PASS : samples=0,0,0 out=0
+PASS : samples=1,1,1 out=1
+PASS : samples=1,1,0 out=1
+PASS : samples=0,0,1 out=0
+PASS : samples=1,0,1 out=1
+TEST PASSED: majority_counter works correctly
+Simulation complete via $finish(1) at time 176 NS + 0
+./tb_majority_counter.v:54         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Jul 09, 2026 at 05:34:16 UTC  (total: 00:00:01)

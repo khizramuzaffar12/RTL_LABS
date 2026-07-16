@@ -1,0 +1,2 @@
+#e1(09Jul2026:05:36:11): source ./xcelium.d/env.d/env.history.09Jul2026_05_36_11
+s1(09Jul2026:05:36:11):  xrun -sv edge_detect.v tb_edge_detect.v edge_detect.v tb_edge_detect.v -access +rwc -l simulation.log 

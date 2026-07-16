@@ -1,0 +1,2 @@
+#e1(07Jul2026:05:09:25): source ./xcelium.d/env.d/env.history.07Jul2026_05_09_25
+s1(07Jul2026:05:09:25):  xrun -access +rwc parity_gen.v tb_parity_gen.v +gui 

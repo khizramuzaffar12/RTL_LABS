@@ -1,0 +1,5 @@
+//
+// File created by:  xrun
+// Do not modify this file
+
+s1::(09Jul2026:05:29:02):( xrun -sv counter.v tb_counter.v counter.v tb_counter.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.09Jul2026_05_29_02)

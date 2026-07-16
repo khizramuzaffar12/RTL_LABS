@@ -1,0 +1,81 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Jul 09, 2026 at 05:26:26 UTC
+xrun
+	-sv
+	counter8_setclear.v
+	sync_sc_ff.v
+	tb_lab4_1.v
+	counter8_setclear.v
+	sync_sc_ff.v
+	tb_lab4_1.v
+	-access +rwc
+	-l simulation.log
+file: counter8_setclear.v
+	module worklib.counter8_setclear:v
+		errors: 0, warnings: 0
+file: sync_sc_ff.v
+	module worklib.sync_sc_ff:v
+		errors: 0, warnings: 0
+file: tb_lab4_1.v
+	module worklib.tb_lab4_1:v
+		errors: 0, warnings: 0
+file: counter8_setclear.v
+module counter8_setclear (clk, clear, set, en, count);
+                       |
+xmvlog: *W,RECOME (counter8_setclear.v,7|23): recompiling design unit worklib.counter8_setclear:v.
+	First compiled from line 7 of counter8_setclear.v.
+	module worklib.counter8_setclear:v
+		errors: 0, warnings: 1
+file: sync_sc_ff.v
+module sync_sc_ff (out, set, clear, clk);
+                |
+xmvlog: *W,RECOME (sync_sc_ff.v,5|16): recompiling design unit worklib.sync_sc_ff:v.
+	First compiled from line 5 of sync_sc_ff.v.
+	module worklib.sync_sc_ff:v
+		errors: 0, warnings: 1
+file: tb_lab4_1.v
+module tb_lab4_1;
+               |
+xmvlog: *W,RECOME (tb_lab4_1.v,7|15): recompiling design unit worklib.tb_lab4_1:v.
+	First compiled from line 7 of tb_lab4_1.v.
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		worklib.tb_lab4_1:v (module)
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.counter8_setclear:v <0x2b0dcc9c>
+			streams:   2, words:   638
+		worklib.sync_sc_ff:v <0x64006073>
+			streams:   2, words:   457
+		worklib.tb_lab4_1:v <0x0acb0228>
+			streams:  12, words: 21244
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 3       3
+		Registers:              10      10
+		Scalar wires:            8       -
+		Vectored wires:          1       -
+		Always blocks:           4       4
+		Initial blocks:          3       3
+		Pseudo assignments:      7       -
+		Process Clocks:          2       2
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_lab4_1:v
+Loading snapshot worklib.tb_lab4_1:v .................... Done
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> run
+PASS : flop cleared, out=0
+PASS : flop set, out=1
+PASS : flop held value, out=1
+PASS : counter cleared, count=0
+PASS : counter set to 16, count=16
+PASS : counter counted down, count=15
+PASS : counter counted down, count=14
+TEST PASSED: lab4_1 works correctly
+Simulation complete via $finish(1) at time 76 NS + 0
+./tb_lab4_1.v:75         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Jul 09, 2026 at 05:26:27 UTC  (total: 00:00:01)

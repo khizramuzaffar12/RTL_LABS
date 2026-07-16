@@ -1,0 +1,23 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Jul 07, 2026 at 05:09:25 UTC
+xrun
+	-access +rwc
+	parity_gen.v
+	tb_parity_gen.v
+	+gui
+file: parity_gen.v
+	module worklib.parity_gen:v
+		errors: 0, warnings: 0
+file: tb_parity_gen.v
+	module worklib.tb_parity_gen:v
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		worklib.tb_parity_gen:v (module)
+	Modules w/wo timescales:
+		timescale of worklib.tb_parity_gen:v = 1ns/1ps
+		timescale of worklib.parity_gen:v = NOTSET
+xmelab: *F,CUMSTS: Timescale directive missing on one or more modules.
+xrun: *E,ELBERR: Error (*E) or soft error (*SE) occurred during elaboration (status 2), exiting.
+TOOL:	xrun(64)	25.09-s008: Exiting on Jul 07, 2026 at 05:09:25 UTC  (total: 00:00:00)

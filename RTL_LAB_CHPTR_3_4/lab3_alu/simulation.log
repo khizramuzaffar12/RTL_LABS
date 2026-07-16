@@ -1,0 +1,127 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Jul 09, 2026 at 05:25:57 UTC
+xrun
+	-sv
+	alu.v
+	barrel_shifter.v
+	tb_alu.v
+	alu.v
+	barrel_shifter.v
+	tb_alu.v
+	-access +rwc
+	-l simulation.log
+Recompiling... reason: file './tb_alu.v' is newer than expected.
+	expected: Thu Jul  9 05:23:39 2026
+	actual:   Thu Jul  9 05:25:51 2026
+file: alu.v
+	module worklib.alu:v
+		errors: 0, warnings: 0
+file: barrel_shifter.v
+	module worklib.barrel_org:v
+		errors: 0, warnings: 0
+file: tb_alu.v
+	module worklib.tb_alu:v
+		errors: 0, warnings: 0
+file: alu.v
+module alu (A, B, Opcode, Reset, clock, Dout, Zero, Overflow, CarryOut);
+         |
+xmvlog: *W,RECOME (alu.v,20|9): recompiling design unit worklib.alu:v.
+	First compiled from line 20 of alu.v.
+	module worklib.alu:v
+		errors: 0, warnings: 1
+file: barrel_shifter.v
+module barrel_org (S, A_P, B_P);
+                |
+xmvlog: *W,RECOME (barrel_shifter.v,5|16): recompiling design unit worklib.barrel_org:v.
+	First compiled from line 5 of barrel_shifter.v.
+	module worklib.barrel_org:v
+		errors: 0, warnings: 1
+file: tb_alu.v
+module tb_alu;
+            |
+xmvlog: *W,RECOME (tb_alu.v,5|12): recompiling design unit worklib.tb_alu:v.
+	First compiled from line 5 of tb_alu.v.
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		worklib.barrel_org:v (module)
+		worklib.tb_alu:v (module)
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.alu:v <0x11861c45>
+			streams:  13, words:  7792
+		worklib.tb_alu:v <0x0c8dbbd0>
+			streams:  10, words: 16895
+		worklib.barrel_org:v <0x3889bd8f>
+			streams:   8, words:  2751
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 3       3
+		Registers:              20      20
+		Scalar wires:            5       -
+		Vectored wires:          6       -
+		Always blocks:           3       3
+		Initial blocks:          2       2
+		Pseudo assignments:      5       -
+		Process Clocks:          2       2
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.barrel_org:v
+Loading snapshot worklib.barrel_org:v .................... Done
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> run
+--------------------------------------------------
+Opcode      : 0 (ADD)
+Operand A   : 10 (0x0000000a)
+Operand B   : 5 (0x00000005)
+Result      : 15 (0x0000000f)
+STATUS      : PASS
+--------------------------------------------------
+Opcode      : 1 (SUBTRACT)
+Operand A   : 10 (0x0000000a)
+Operand B   : 5 (0x00000005)
+Result      : 5 (0x00000005)
+STATUS      : PASS
+--------------------------------------------------
+Opcode      : 2 (AND)
+Operand A   : 4278255360 (0xff00ff00)
+Operand B   : 252645135 (0x0f0f0f0f)
+Result      : 251662080 (0x0f000f00)
+STATUS      : PASS
+--------------------------------------------------
+Opcode      : 3 (OR)
+Operand A   : 4278190080 (0xff000000)
+Operand B   : 16711680 (0x00ff0000)
+Result      : 4294901760 (0xffff0000)
+STATUS      : PASS
+--------------------------------------------------
+Opcode      : 4 (XOR)
+Operand A   : 4294967295 (0xffffffff)
+Operand B   : 65535 (0x0000ffff)
+Result      : 4294901760 (0xffff0000)
+STATUS      : PASS
+--------------------------------------------------
+Opcode      : 5 (SHIFT_LEFT)
+Operand A   : 1 (0x00000001)
+Operand B   : 4 (0x00000004)
+Result      : 16 (0x00000010)
+STATUS      : PASS
+--------------------------------------------------
+Opcode      : 6 (SHIFT_RIGHT)
+Operand A   : 16 (0x00000010)
+Operand B   : 4 (0x00000004)
+Result      : 1 (0x00000001)
+STATUS      : PASS
+--------------------------------------------------
+Opcode      : 7 (BARREL_SHIFT_LEFT)
+Operand A   : 2147483648 (0x80000000)
+Operand B   : 1 (0x00000001)
+Result      : 1 (0x00000001)
+STATUS      : PASS
+--------------------------------------------------
+TEST PASSED: alu works correctly
+Simulation complete via $finish(1) at time 86 NS + 0
+./tb_alu.v:80         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Jul 09, 2026 at 05:25:57 UTC  (total: 00:00:00)

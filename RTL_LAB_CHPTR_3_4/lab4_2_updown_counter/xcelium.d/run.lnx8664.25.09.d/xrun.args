@@ -1,0 +1,13 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-sv
+counter.v
+tb_counter.v
+counter.v
+tb_counter.v
+-access
++rwc
+-l
+simulation.log

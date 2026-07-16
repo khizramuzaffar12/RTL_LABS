@@ -1,0 +1,66 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Jul 07, 2026 at 05:14:44 UTC
+xrun
+	-sv
+	mux8to1.v
+	tb_mux8to1.v
+	mux8to1.v
+	tb_mux8to1.v
+	-access +rwc
+	-l simulation.log
+file: mux8to1.v
+	module worklib.mux8to1:v
+		errors: 0, warnings: 0
+file: tb_mux8to1.v
+	module worklib.tb_mux8to1:v
+		errors: 0, warnings: 0
+file: mux8to1.v
+module mux8to1 (a0, a1, a2, a3, a4, a5, a6, a7, sel, dout);
+             |
+xmvlog: *W,RECOME (mux8to1.v,6|13): recompiling design unit worklib.mux8to1:v.
+	First compiled from line 6 of mux8to1.v.
+	module worklib.mux8to1:v
+		errors: 0, warnings: 1
+file: tb_mux8to1.v
+module tb_mux8to1;
+                |
+xmvlog: *W,RECOME (tb_mux8to1.v,7|16): recompiling design unit worklib.tb_mux8to1:v.
+	First compiled from line 7 of tb_mux8to1.v.
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		worklib.tb_mux8to1:v (module)
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.mux8to1:v <0x5dae5379>
+			streams:   1, words:   514
+		worklib.tb_mux8to1:v <0x653c5d8b>
+			streams:  10, words:  7878
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:              13      13
+		Vectored wires:         10       -
+		Always blocks:           1       1
+		Initial blocks:          1       1
+		Pseudo assignments:      9       -
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_mux8to1:v
+Loading snapshot worklib.tb_mux8to1:v .................... Done
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> run
+PASS : sel=0 dout=1
+PASS : sel=1 dout=2
+PASS : sel=2 dout=3
+PASS : sel=3 dout=4
+PASS : sel=4 dout=5
+PASS : sel=5 dout=6
+PASS : sel=6 dout=7
+PASS : sel=7 dout=8
+TEST PASSED: mux8to1 works correctly
+Simulation complete via $finish(1) at time 80 NS + 0
+./tb_mux8to1.v:56         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Jul 07, 2026 at 05:14:45 UTC  (total: 00:00:01)

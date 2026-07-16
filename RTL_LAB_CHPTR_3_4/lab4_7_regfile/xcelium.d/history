@@ -1,0 +1,5 @@
+//
+// File created by:  xrun
+// Do not modify this file
+
+s1::(09Jul2026:05:45:18):( xrun -sv dff_bit.v regfile.v tb_regfile.v dff_bit.v regfile.v tb_regfile.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.09Jul2026_05_45_18)

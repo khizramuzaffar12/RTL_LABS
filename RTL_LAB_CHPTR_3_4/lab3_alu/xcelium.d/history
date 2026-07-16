@@ -1,0 +1,6 @@
+//
+// File created by:  xrun
+// Do not modify this file
+
+s1::(09Jul2026:05:23:54):( xrun -sv alu.v barrel_shifter.v tb_alu.v alu.v barrel_shifter.v tb_alu.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.09Jul2026_05_23_54)
+s2::(09Jul2026:05:25:57):( xrun -sv alu.v barrel_shifter.v tb_alu.v alu.v barrel_shifter.v tb_alu.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.09Jul2026_05_25_57)

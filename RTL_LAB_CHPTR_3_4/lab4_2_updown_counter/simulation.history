@@ -1,0 +1,2 @@
+#e1(09Jul2026:05:29:02): source ./xcelium.d/env.d/env.history.09Jul2026_05_29_02
+s1(09Jul2026:05:29:02):  xrun -sv counter.v tb_counter.v counter.v tb_counter.v -access +rwc -l simulation.log 

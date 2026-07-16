@@ -1,0 +1,2 @@
+#e1(09Jul2026:05:26:26): source ./xcelium.d/env.d/env.history.09Jul2026_05_26_26
+s1(09Jul2026:05:26:26):  xrun -sv counter8_setclear.v sync_sc_ff.v tb_lab4_1.v counter8_setclear.v sync_sc_ff.v tb_lab4_1.v -access +rwc -l simulation.log 

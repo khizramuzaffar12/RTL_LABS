@@ -1,0 +1,13 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-sv
+majority_counter.v
+tb_majority_counter.v
+majority_counter.v
+tb_majority_counter.v
+-access
++rwc
+-l
+simulation.log

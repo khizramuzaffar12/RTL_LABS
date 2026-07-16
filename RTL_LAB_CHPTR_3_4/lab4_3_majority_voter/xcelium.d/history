@@ -1,0 +1,8 @@
+//
+// File created by:  xrun
+// Do not modify this file
+
+s1::(07Jul2026:05:42:41):( xrun -sv majority_counter.v tb_majority_counter.v majority_counter.v tb_majority_counter.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.07Jul2026_05_42_41)
+s2::(09Jul2026:05:29:36):( xrun -sv majority_counter.v tb_majority_counter.v majority_counter.v tb_majority_counter.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.09Jul2026_05_29_36)
+s3::(09Jul2026:05:33:00):( xrun -sv majority_counter.v tb_majority_counter.v majority_counter.v tb_majority_counter.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.09Jul2026_05_33_00)
+s4::(09Jul2026:05:34:16):( xrun -sv majority_counter.v tb_majority_counter.v majority_counter.v tb_majority_counter.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.09Jul2026_05_34_16)

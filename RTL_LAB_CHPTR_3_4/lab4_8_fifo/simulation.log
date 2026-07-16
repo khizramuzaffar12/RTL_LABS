@@ -1,0 +1,213 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Jul 09, 2026 at 05:36:29 UTC
+xrun
+	-sv
+	fifo.v
+	ram.v
+	tb_fifo.v
+	fifo.v
+	ram.v
+	tb_fifo.v
+	-access +rwc
+	-l simulation.log
+file: fifo.v
+	module worklib.fifo:v
+		errors: 0, warnings: 0
+file: ram.v
+	module worklib.ram:v
+		errors: 0, warnings: 0
+file: tb_fifo.v
+	module worklib.tb_fifo:v
+		errors: 0, warnings: 0
+file: fifo.v
+module fifo (d_in, in_valid, d_out, d_out_req, clk, full, empty);
+          |
+xmvlog: *W,RECOME (fifo.v,9|10): recompiling design unit worklib.fifo:v.
+	First compiled from line 9 of fifo.v.
+	module worklib.fifo:v
+		errors: 0, warnings: 1
+file: ram.v
+module ram (clk, we, waddr, wdata, raddr, rdata);
+         |
+xmvlog: *W,RECOME (ram.v,3|9): recompiling design unit worklib.ram:v.
+	First compiled from line 3 of ram.v.
+	module worklib.ram:v
+		errors: 0, warnings: 1
+file: tb_fifo.v
+module tb_fifo;
+             |
+xmvlog: *W,RECOME (tb_fifo.v,13|13): recompiling design unit worklib.tb_fifo:v.
+	First compiled from line 13 of tb_fifo.v.
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		worklib.tb_fifo:v (module)
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.ram:v <0x0e35166a>
+			streams:   3, words:  1084
+		worklib.fifo:v <0x45b3b57d>
+			streams:  10, words:  3502
+		worklib.tb_fifo:v <0x435584ca>
+			streams:   9, words: 15354
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 3       3
+		Registers:              14      14
+		Scalar wires:            7       -
+		Vectored wires:          4       -
+		Always blocks:           4       4
+		Initial blocks:          3       3
+		Cont. assignments:       3       3
+		Pseudo assignments:      6       -
+		Process Clocks:          2       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_fifo:v
+Loading snapshot worklib.tb_fifo:v .................... Done
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> run
+PASS : FIFO starts empty
+PASS : FIFO not empty after pushes
+PASS : popped 11
+PASS : popped 22
+PASS : popped 33
+PASS : popped 44
+PASS : popped 55
+PASS : FIFO empty again after popping everything
+PASS : FIFO full after 128 pushes
+PASS : popped 00
+PASS : popped 01
+PASS : popped 02
+PASS : popped 03
+PASS : popped 04
+PASS : popped 05
+PASS : popped 06
+PASS : popped 07
+PASS : popped 08
+PASS : popped 09
+PASS : popped 0a
+PASS : popped 0b
+PASS : popped 0c
+PASS : popped 0d
+PASS : popped 0e
+PASS : popped 0f
+PASS : popped 10
+PASS : popped 11
+PASS : popped 12
+PASS : popped 13
+PASS : popped 14
+PASS : popped 15
+PASS : popped 16
+PASS : popped 17
+PASS : popped 18
+PASS : popped 19
+PASS : popped 1a
+PASS : popped 1b
+PASS : popped 1c
+PASS : popped 1d
+PASS : popped 1e
+PASS : popped 1f
+PASS : popped 20
+PASS : popped 21
+PASS : popped 22
+PASS : popped 23
+PASS : popped 24
+PASS : popped 25
+PASS : popped 26
+PASS : popped 27
+PASS : popped 28
+PASS : popped 29
+PASS : popped 2a
+PASS : popped 2b
+PASS : popped 2c
+PASS : popped 2d
+PASS : popped 2e
+PASS : popped 2f
+PASS : popped 30
+PASS : popped 31
+PASS : popped 32
+PASS : popped 33
+PASS : popped 34
+PASS : popped 35
+PASS : popped 36
+PASS : popped 37
+PASS : popped 38
+PASS : popped 39
+PASS : popped 3a
+PASS : popped 3b
+PASS : popped 3c
+PASS : popped 3d
+PASS : popped 3e
+PASS : popped 3f
+PASS : popped 40
+PASS : popped 41
+PASS : popped 42
+PASS : popped 43
+PASS : popped 44
+PASS : popped 45
+PASS : popped 46
+PASS : popped 47
+PASS : popped 48
+PASS : popped 49
+PASS : popped 4a
+PASS : popped 4b
+PASS : popped 4c
+PASS : popped 4d
+PASS : popped 4e
+PASS : popped 4f
+PASS : popped 50
+PASS : popped 51
+PASS : popped 52
+PASS : popped 53
+PASS : popped 54
+PASS : popped 55
+PASS : popped 56
+PASS : popped 57
+PASS : popped 58
+PASS : popped 59
+PASS : popped 5a
+PASS : popped 5b
+PASS : popped 5c
+PASS : popped 5d
+PASS : popped 5e
+PASS : popped 5f
+PASS : popped 60
+PASS : popped 61
+PASS : popped 62
+PASS : popped 63
+PASS : popped 64
+PASS : popped 65
+PASS : popped 66
+PASS : popped 67
+PASS : popped 68
+PASS : popped 69
+PASS : popped 6a
+PASS : popped 6b
+PASS : popped 6c
+PASS : popped 6d
+PASS : popped 6e
+PASS : popped 6f
+PASS : popped 70
+PASS : popped 71
+PASS : popped 72
+PASS : popped 73
+PASS : popped 74
+PASS : popped 75
+PASS : popped 76
+PASS : popped 77
+PASS : popped 78
+PASS : popped 79
+PASS : popped 7a
+PASS : popped 7b
+PASS : popped 7c
+PASS : popped 7d
+PASS : popped 7e
+PASS : popped 7f
+PASS : FIFO empty after full drain of 128 entries
+TEST PASSED: fifo works correctly
+Simulation complete via $finish(1) at time 2666 NS + 0
+./tb_fifo.v:113         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Jul 09, 2026 at 05:36:29 UTC  (total: 00:00:00)

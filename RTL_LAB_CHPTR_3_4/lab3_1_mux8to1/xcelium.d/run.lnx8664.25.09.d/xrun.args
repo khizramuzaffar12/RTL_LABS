@@ -1,0 +1,13 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-sv
+mux8to1.v
+tb_mux8to1.v
+mux8to1.v
+tb_mux8to1.v
+-access
++rwc
+-l
+simulation.log

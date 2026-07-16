@@ -1,0 +1,93 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Jul 09, 2026 at 05:45:18 UTC
+xrun
+	-sv
+	dff_bit.v
+	regfile.v
+	tb_regfile.v
+	dff_bit.v
+	regfile.v
+	tb_regfile.v
+	-access +rwc
+	-l simulation.log
+file: dff_bit.v
+	module worklib.dff_bit:v
+		errors: 0, warnings: 0
+file: regfile.v
+	module worklib.regfile:v
+		errors: 0, warnings: 0
+file: tb_regfile.v
+	module worklib.tb_regfile:v
+		errors: 0, warnings: 0
+file: dff_bit.v
+module dff_bit (d, clk, we, q);
+             |
+xmvlog: *W,RECOME (dff_bit.v,1|13): recompiling design unit worklib.dff_bit:v.
+	First compiled from line 1 of dff_bit.v.
+	module worklib.dff_bit:v
+		errors: 0, warnings: 1
+file: regfile.v
+module regfile (d_out, d_in, addr_in, r_w, clk);
+             |
+xmvlog: *W,RECOME (regfile.v,1|13): recompiling design unit worklib.regfile:v.
+	First compiled from line 1 of regfile.v.
+	module worklib.regfile:v
+		errors: 0, warnings: 1
+file: tb_regfile.v
+module tb_regfile;
+                |
+xmvlog: *W,RECOME (tb_regfile.v,2|16): recompiling design unit worklib.tb_regfile:v.
+	First compiled from line 2 of tb_regfile.v.
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		worklib.tb_regfile:v (module)
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.dff_bit:v <0x1f8d42de>
+			streams:   2, words:   345
+		worklib.tb_regfile:v <0x05dadb79>
+			streams:   7, words: 12068
+		worklib.regfile:v <0x3bb5d8f3>
+			streams:   2, words:   571
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:               130       3
+		Registers:             135       8
+		Scalar wires:          146       -
+		Expanded wires:          8       1
+		Vectored wires:          2       -
+		Always blocks:         129       2
+		Initial blocks:          2       2
+		Cont. assignments:      17       2
+		Pseudo assignments:      4       -
+		Process Clocks:        128       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_regfile:v
+Loading snapshot worklib.tb_regfile:v .................... Done
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> run
+PASS : addr=0 d_out=01
+PASS : addr=1 d_out=09
+PASS : addr=2 d_out=11
+PASS : addr=3 d_out=19
+PASS : addr=4 d_out=21
+PASS : addr=5 d_out=29
+PASS : addr=6 d_out=31
+PASS : addr=7 d_out=39
+PASS : addr=8 d_out=41
+PASS : addr=9 d_out=49
+PASS : addr=10 d_out=51
+PASS : addr=11 d_out=59
+PASS : addr=12 d_out=61
+PASS : addr=13 d_out=69
+PASS : addr=14 d_out=71
+PASS : addr=15 d_out=79
+PASS : back-to-back write/read, d_out=aa
+TEST PASSED: regfile works correctly
+Simulation complete via $finish(1) at time 186 NS + 0
+./tb_regfile.v:65         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Jul 09, 2026 at 05:45:18 UTC  (total: 00:00:00)

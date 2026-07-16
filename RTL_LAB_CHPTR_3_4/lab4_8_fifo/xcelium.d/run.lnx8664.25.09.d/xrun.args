@@ -1,0 +1,15 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-sv
+fifo.v
+ram.v
+tb_fifo.v
+fifo.v
+ram.v
+tb_fifo.v
+-access
++rwc
+-l
+simulation.log

@@ -1,0 +1,2 @@
+#e1(07Jul2026:05:14:44): source ./xcelium.d/env.d/env.history.07Jul2026_05_14_44
+s1(07Jul2026:05:14:44):  xrun -sv mux8to1.v tb_mux8to1.v mux8to1.v tb_mux8to1.v -access +rwc -l simulation.log 

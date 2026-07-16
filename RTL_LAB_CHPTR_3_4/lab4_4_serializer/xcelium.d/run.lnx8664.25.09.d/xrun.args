@@ -1,0 +1,13 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-sv
+serial.v
+tb_serial.v
+serial.v
+tb_serial.v
+-access
++rwc
+-l
+simulation.log

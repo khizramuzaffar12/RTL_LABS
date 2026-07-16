@@ -1,0 +1,5 @@
+//
+// File created by:  xrun
+// Do not modify this file
+
+s1::(09Jul2026:05:36:29):( xrun -sv fifo.v ram.v tb_fifo.v fifo.v ram.v tb_fifo.v -access +rwc -l simulation.log )&&(./xcelium.d/env.d/env.history.09Jul2026_05_36_29)

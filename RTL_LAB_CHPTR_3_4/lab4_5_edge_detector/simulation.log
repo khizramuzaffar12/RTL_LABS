@@ -1,0 +1,66 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Jul 09, 2026 at 05:36:11 UTC
+xrun
+	-sv
+	edge_detect.v
+	tb_edge_detect.v
+	edge_detect.v
+	tb_edge_detect.v
+	-access +rwc
+	-l simulation.log
+file: edge_detect.v
+	module worklib.edge_detect:v
+		errors: 0, warnings: 0
+file: tb_edge_detect.v
+	module worklib.tb_edge_detect:v
+		errors: 0, warnings: 0
+file: edge_detect.v
+module edge_detect (insig, p_edge, n_edge, clk, reset, count);
+                 |
+xmvlog: *W,RECOME (edge_detect.v,10|17): recompiling design unit worklib.edge_detect:v.
+	First compiled from line 10 of edge_detect.v.
+	module worklib.edge_detect:v
+		errors: 0, warnings: 1
+file: tb_edge_detect.v
+module tb_edge_detect;
+                    |
+xmvlog: *W,RECOME (tb_edge_detect.v,7|20): recompiling design unit worklib.tb_edge_detect:v.
+	First compiled from line 7 of tb_edge_detect.v.
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		worklib.tb_edge_detect:v (module)
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.edge_detect:v <0x0251bfd1>
+			streams:   4, words:  1150
+		worklib.tb_edge_detect:v <0x427a352a>
+			streams:   8, words: 21849
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:               8       8
+		Scalar wires:            7       -
+		Vectored wires:          1       -
+		Always blocks:           2       2
+		Initial blocks:          2       2
+		Cont. assignments:       1       2
+		Pseudo assignments:      5       -
+		Process Clocks:          1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_edge_detect:v
+Loading snapshot worklib.tb_edge_detect:v .................... Done
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> run
+PASS : p_edge count=1
+PASS : p_edge count unchanged=1
+PASS : p_edge count=2
+PASS : n_edge count=1
+PASS : both edges count=2
+TEST PASSED: edge_detect works correctly
+Simulation complete via $finish(1) at time 96 NS + 0
+./tb_edge_detect.v:67         $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Jul 09, 2026 at 05:36:12 UTC  (total: 00:00:01)
