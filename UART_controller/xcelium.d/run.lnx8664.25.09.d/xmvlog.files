@@ -1,0 +1,11 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+/home/khizra/Downloads/UART_controller/fifo.v
+/home/khizra/Downloads/UART_controller/dual_port_mem.v
+/home/khizra/Downloads/UART_controller/uart_rx_sipo.v
+/home/khizra/Downloads/UART_controller/uart_tx_piso.v
+/home/khizra/Downloads/UART_controller/controller.v
+/home/khizra/Downloads/UART_controller/uart_memory_top.v
+/home/khizra/Downloads/UART_controller/tb_uart_memory_top.v

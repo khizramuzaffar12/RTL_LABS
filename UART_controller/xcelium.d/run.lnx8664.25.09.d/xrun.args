@@ -1,0 +1,13 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-64bit
+-sv
+-f
+run.f
+-access
++rwc
+-linedebug
+-input
+waves.tcl
