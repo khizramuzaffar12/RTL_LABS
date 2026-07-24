@@ -2,12 +2,12 @@
 
 module uart_memory_top
 (
-    input  clk,
-    input  rst,
+    input         clk,
+    input         rst,
 
     // UART Interface
-    input  rcv_bit,
-    output xmit_bit
+    input         rcv_bit,
+    output        xmit_bit
 );
 
     //----------------------------------------------------------
@@ -32,27 +32,29 @@ module uart_memory_top
 
     wire        wr_mem;
     wire [3:0]  wr_mem_addr;
-    wire [2:0]  wr_mem_data;
+    wire [7:0]  wr_mem_data;
 
     wire [3:0]  rd_mem_addr;
-    wire [2:0]  rd_mem_data;
+    wire [7:0]  rd_mem_data;
 
     //----------------------------------------------------------
     // Controller -> Transmit FIFO
     //----------------------------------------------------------
 
     wire        wr_xmit_fifo;
+    wire        rd_xmit_fifo;
+    wire        load_ps;
+
     wire [7:0]  xmit_fifo_wr_data;
 
     //----------------------------------------------------------
     // Transmit FIFO -> UART TX
     //----------------------------------------------------------
 
-    wire        rd_xmit_fifo;
     wire [7:0]  xmit_fifo_rd_data;
     wire        xmit_fifo_full;
     wire        xmit_fifo_empty;
-    // reg         xmit_fifo_empty_ff ;
+    wire        piso_busy;
 
     //----------------------------------------------------------
     // UART Receiver
@@ -94,26 +96,32 @@ module uart_memory_top
 
     controller u_controller
     (
-        .clk             (clk),
-        .rst             (rst),
+        .clk              (clk),
+        .rst              (rst),
 
         // Receive FIFO
-        .rcv_fifo_data   (rcv_fifo_data),
-        .rcv_fifo_empty  (rcv_fifo_empty),
-        .rd_rcv_fifo     (rd_rcv_fifo),
+        .rcv_fifo_data    (rcv_fifo_data),
+        .rcv_fifo_empty   (rcv_fifo_empty),
+        .rd_rcv_fifo      (rd_rcv_fifo),
 
         // Memory
-        .wr_mem          (wr_mem),
-        .wr_mem_addr     (wr_mem_addr),
-        .wr_mem_data     (wr_mem_data),
+        .wr_mem           (wr_mem),
+        .wr_mem_addr      (wr_mem_addr),
+        .wr_mem_data      (wr_mem_data),
 
-        .rd_mem_addr     (rd_mem_addr),
-        .rd_mem_data     (rd_mem_data),
+        .rd_mem_addr      (rd_mem_addr),
+        .rd_mem_data      (rd_mem_data),
 
         // Transmit FIFO
-        .wr_xmit_fifo    (wr_xmit_fifo),
-        .xmit_fifo_data  (xmit_fifo_wr_data),
-        .xmit_fifo_full  (xmit_fifo_full)
+        .wr_xmit_fifo     (wr_xmit_fifo),
+        .rd_xmit_fifo     (rd_xmit_fifo),
+        .load_ps          (load_ps),
+        .piso_busy        (piso_busy),
+
+        .xmit_fifo_data   (xmit_fifo_wr_data),
+
+        .xmit_fifo_full   (xmit_fifo_full),
+        .xmit_fifo_empty  (xmit_fifo_empty)
     );
 
     //----------------------------------------------------------
@@ -151,18 +159,6 @@ module uart_memory_top
         .empty    (xmit_fifo_empty)
     );
 
-    // always @(posedge clk or posedge rst)
-    // begin
-    //     if (rst)
-    //     begin
-    //         xmit_fifo_empty_ff <= 1'b1;
-    //     end
-    //     else
-    //     begin
-    //         xmit_fifo_empty_ff <= xmit_fifo_empty;
-    //     end
-    // end
-
     //----------------------------------------------------------
     // UART Transmitter
     //----------------------------------------------------------
@@ -172,9 +168,9 @@ module uart_memory_top
         .clk             (clk),
         .rst             (rst),
 
+        .load_ps         (load_ps),
         .xmit_fifo_data  (xmit_fifo_rd_data),
-        .xmit_fifo_empty (xmit_fifo_empty),
-        .rd_xmit_fifo    (rd_xmit_fifo),
+        .piso_busy       (piso_busy),
 
         .xmit_bit        (xmit_bit)
     );

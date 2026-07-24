@@ -1,0 +1,175 @@
+xrun(64): 25.09-s008: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	25.09-s008: Started on Jul 24, 2026 at 05:28:59 UTC
+xrun
+	-64bit
+	-sv
+	-f run.f
+		fifo.v
+		dual_port_mem.v
+		uart_rx_sipo.v
+		uart_tx_piso.v
+		controller.v
+		uart_memory_top.v
+		tb_uart_memory_top.v
+	-access +rwc
+	-linedebug
+	-input waves.tcl
+xrun: *W,BADPRF: The -linedebug option may have an adverse performance impact.
+file: fifo.v
+	module worklib.fifo:v
+		errors: 0, warnings: 0
+file: dual_port_mem.v
+	module worklib.dual_port_mem:v
+		errors: 0, warnings: 0
+file: uart_rx_sipo.v
+	module worklib.uart_rx_sipo:v
+		errors: 0, warnings: 0
+file: uart_tx_piso.v
+	module worklib.uart_tx_piso:v
+		errors: 0, warnings: 0
+file: controller.v
+	module worklib.controller:v
+		errors: 0, warnings: 0
+file: uart_memory_top.v
+	module worklib.uart_memory_top:v
+		errors: 0, warnings: 0
+file: tb_uart_memory_top.v
+	module worklib.tb_uart_memory_top:v
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		worklib.tb_uart_memory_top:v (module)
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.uart_tx_piso:v <0x6777c90e>
+			streams:  18, words:  6706
+		worklib.controller:v <0x0d84aeac>
+			streams:  51, words: 19181
+		worklib.fifo:v <0x65cdbbb9>
+			streams:  14, words:  6759
+		worklib.uart_rx_sipo:v <0x6b707fb6>
+			streams:  15, words:  5437
+		worklib.tb_uart_memory_top:v <0x73a81d84>
+			streams:   8, words: 37551
+		worklib.dual_port_mem:v <0x426ae2cf>
+			streams:   4, words:  2587
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 8       7
+		Registers:              43      38
+		Scalar wires:           16       -
+		Vectored wires:          8       -
+		Always blocks:           6       5
+		Initial blocks:          3       3
+		Cont. assignments:       8       5
+		Pseudo assignments:      3       -
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_uart_memory_top:v
+Loading snapshot worklib.tb_uart_memory_top:v .................... Done
+xcelium> source /opt/cadence/installs/XCELIUM2509/tools/xcelium/files/xmsimrc
+xcelium> database -open waves -into waves.shm -default
+Created default SHM database waves
+xcelium> probe -create tb_uart_memory_top -all -depth all -memories
+Created probe 1
+xcelium> run
+
+========================================
+WRITE BURST TEST
+========================================
+WRITE BURST TEST PASSED
+
+========================================
+READ BURST TEST
+========================================
+[985000] Start bit detected
+[995000] Received Bit[0] = 1
+[1005000] Received Bit[1] = 0
+[1015000] Received Bit[2] = 0
+[1025000] Received Bit[3] = 0
+[1035000] Received Bit[4] = 1
+[1045000] Received Bit[5] = 0
+[1055000] Received Bit[6] = 0
+[1065000] Received Bit[7] = 0
+[1085000] Stop bit detected
+[1085000] Received Byte = 0x11 (00010001)
+BYTE 1 PASSED
+[1105000] Start bit detected
+[1115000] Received Bit[0] = 0
+[1125000] Received Bit[1] = 1
+[1135000] Received Bit[2] = 0
+[1145000] Received Bit[3] = 0
+[1155000] Received Bit[4] = 0
+[1165000] Received Bit[5] = 1
+[1175000] Received Bit[6] = 0
+[1185000] Received Bit[7] = 0
+[1205000] Stop bit detected
+[1205000] Received Byte = 0x22 (00100010)
+BYTE 2 PASSED
+[1225000] Start bit detected
+[1235000] Received Bit[0] = 1
+[1245000] Received Bit[1] = 1
+[1255000] Received Bit[2] = 0
+[1265000] Received Bit[3] = 0
+[1275000] Received Bit[4] = 1
+[1285000] Received Bit[5] = 1
+[1295000] Received Bit[6] = 0
+[1305000] Received Bit[7] = 0
+[1325000] Stop bit detected
+[1325000] Received Byte = 0x33 (00110011)
+BYTE 3 PASSED
+[1345000] Start bit detected
+[1355000] Received Bit[0] = 0
+[1365000] Received Bit[1] = 0
+[1375000] Received Bit[2] = 1
+[1385000] Received Bit[3] = 0
+[1395000] Received Bit[4] = 0
+[1405000] Received Bit[5] = 0
+[1415000] Received Bit[6] = 1
+[1425000] Received Bit[7] = 0
+[1445000] Stop bit detected
+[1445000] Received Byte = 0x44 (01000100)
+BYTE 4 PASSED
+
+========================================
+SECOND WRITE TEST
+========================================
+SECOND WRITE PASSED
+
+========================================
+SECOND READ TEST
+========================================
+[2165000] Start bit detected
+[2175000] Received Bit[0] = 0
+[2185000] Received Bit[1] = 1
+[2195000] Received Bit[2] = 0
+[2205000] Received Bit[3] = 1
+[2215000] Received Bit[4] = 0
+[2225000] Received Bit[5] = 1
+[2235000] Received Bit[6] = 0
+[2245000] Received Bit[7] = 1
+[2265000] Stop bit detected
+[2265000] Received Byte = 0xaa (10101010)
+BYTE 1 PASSED
+[2285000] Start bit detected
+[2295000] Received Bit[0] = 1
+[2305000] Received Bit[1] = 1
+[2315000] Received Bit[2] = 0
+[2325000] Received Bit[3] = 1
+[2335000] Received Bit[4] = 1
+[2345000] Received Bit[5] = 1
+[2355000] Received Bit[6] = 0
+[2365000] Received Bit[7] = 1
+[2385000] Stop bit detected
+[2385000] Received Byte = 0xbb (10111011)
+BYTE 2 PASSED
+
+========================================
+ALL TESTS COMPLETED
+========================================
+Simulation complete via $finish(1) at time 2885 NS + 0
+./tb_uart_memory_top.v:282     $finish;
+xcelium> exit
+TOOL:	xrun(64)	25.09-s008: Exiting on Jul 24, 2026 at 05:29:00 UTC  (total: 00:00:01)

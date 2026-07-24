@@ -1,5 +1,0 @@
-//
-// File created by:  xrun
-// Do not modify this file
-
-s1::(19Jul2026:09:37:13):( xrun -64bit -sv -f run.f -access +rwc -linedebug -input waves.tcl )&&(./xcelium.d/env.d/env.history.19Jul2026_09_37_13)
